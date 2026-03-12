@@ -23,7 +23,33 @@ class VettingPipeline {
    * @returns {number} candidateId
    */
   registerCandidate(candidate) {
-    throw new Error('Not implemented: registerCandidate');
+
+      const {email, name, skills, rate, maxHours} = candidate;
+
+       const existed = this.candidates.find(item => item.email === email)
+       if(existed){
+          existing.name = name
+          existing.skills = skills
+          existing.rate = rate
+          existing.maxHours = maxHours
+
+           return existed.id;
+       }
+      else {
+        const id = this.nextId
+         nextId++;
+        
+          const newCandidate = {
+            id,
+            name,
+            email,
+            skills,
+            rate,
+            maxHours
+          }
+          this.candidates.push(newCandidate);
+          return id;
+      }
   }
 
   /**
@@ -37,7 +63,21 @@ class VettingPipeline {
    * @returns {Object} { candidateId, stage, score, recorded: true }
    */
   recordScore(candidateId, stage, score) {
-    throw new Error('Not implemented: recordScore');
+
+     if(!this.scores[candidateId]){
+      this.scores[candidateId] = {};
+     }
+
+      if(this.scores[candidateId][stage]){
+        this.scores[candidateId][stage] = [];
+      }
+
+     return {
+      candidateId,
+      stage,
+      score,
+      recorded:true
+     }
   }
 
   /**
@@ -49,7 +89,7 @@ class VettingPipeline {
    * @returns {string} The new stage name
    */
   advanceStage(candidateId) {
-    throw new Error('Not implemented: advanceStage');
+  
   }
 
   /**
