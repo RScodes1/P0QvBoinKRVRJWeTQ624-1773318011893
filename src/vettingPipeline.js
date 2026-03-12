@@ -64,6 +64,10 @@ class VettingPipeline {
    */
   recordScore(candidateId, stage, score) {
 
+    const stages = ['linkedin', 'technical', 'interview', 'vetted']
+    
+    const candidate = this.candidates.find(c => c.id === candidateId)
+
      if(!this.scores[candidateId]){
       this.scores[candidateId] = {};
      }
@@ -71,6 +75,8 @@ class VettingPipeline {
       if(this.scores[candidateId][stage]){
         this.scores[candidateId][stage] = [];
       }
+
+       this.scores[candidateId][stage].push(score);
 
      return {
       candidateId,
@@ -89,7 +95,13 @@ class VettingPipeline {
    * @returns {string} The new stage name
    */
   advanceStage(candidateId) {
-  
+        
+     if(this.scores[candidateId][stage].score < this.passingScore){
+    throw new Error('Score is too low');
+     }
+     else {
+      return this.scores[candidateId].shift();
+     }
   }
 
   /**
